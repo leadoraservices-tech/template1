@@ -1,0 +1,2351 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+
+  <!-- =========================
+       META SEO
+  ========================== -->
+
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+
+  <title>VELVET STUDIO — Luxury Beauty Experience</title>
+
+  <meta name="description"
+  content="Luxury website template per barber shop, tattoo studio, nails salon, lashmaker, estetista e beauty center. Ultra premium, cinematico e moderno."/>
+
+  <meta name="keywords"
+  content="barber shop, tattoo studio, beauty center, nails studio, lashmaker, luxury salon, estetista"/>
+
+  <meta name="author" content="Velvet Studio">
+
+  <!-- OPEN GRAPH -->
+
+  <meta property="og:title" content="VELVET STUDIO — Luxury Beauty Experience">
+  <meta property="og:description"
+  content="Landing ultra premium per barber shop, tattoo studio e beauty center.">
+  <meta property="og:type" content="website">
+
+  <meta property="og:image"
+  content="https://images.unsplash.com/photo-1521590832167-7bcbfaa6381f?q=80&w=1974&auto=format&fit=crop">
+
+  <!-- FAVICON -->
+
+  <link rel="icon" href="favicon.png">
+
+  <!-- FONTS -->
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+<style>
+
+/* ======================================================
+   ROOT
+====================================================== */
+
+:root{
+
+  --bg:#060606;
+  --bg2:#0d0d0f;
+
+  --card:#111114;
+  --soft:#17171b;
+
+  --text:#ffffff;
+  --muted:#9ca3af;
+
+  --line:rgba(255,255,255,0.08);
+
+  --primary:#c084fc;
+  --primary2:#9333ea;
+
+  --gold:#f5d08a;
+
+  --success:#22c55e;
+
+  --shadow:
+  0 10px 40px rgba(0,0,0,0.4);
+
+}
+
+/* ======================================================
+   RESET
+====================================================== */
+
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+}
+
+html{
+  scroll-behavior:smooth;
+}
+
+body{
+  font-family:'Inter',sans-serif;
+  background:var(--bg);
+  color:var(--text);
+  overflow-x:hidden;
+}
+
+/* ======================================================
+   LOADER
+====================================================== */
+
+.loader{
+  position:fixed;
+  inset:0;
+  background:#050505;
+  z-index:999999;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  transition:1s;
+}
+
+.loader.hide{
+  opacity:0;
+  visibility:hidden;
+}
+
+.loader-circle{
+  width:90px;
+  height:90px;
+  border-radius:50%;
+  border:3px solid rgba(255,255,255,0.08);
+  border-top-color:var(--primary);
+  animation:spin 1s linear infinite;
+}
+
+@keyframes spin{
+  to{
+    transform:rotate(360deg);
+  }
+}
+
+/* ======================================================
+   GLOBAL
+====================================================== */
+
+section{
+  padding:120px 8%;
+  position:relative;
+}
+
+.container{
+  max-width:1450px;
+  margin:auto;
+}
+
+img{
+  width:100%;
+  display:block;
+}
+
+a{
+  text-decoration:none;
+  color:inherit;
+}
+
+.gradient-text{
+  background:linear-gradient(90deg,#fff,#d8b4fe);
+  -webkit-background-clip:text;
+  -webkit-text-fill-color:transparent;
+}
+
+.blur-circle{
+  position:absolute;
+  width:500px;
+  height:500px;
+  border-radius:50%;
+  background:radial-gradient(circle,var(--primary2),transparent 70%);
+  filter:blur(120px);
+  opacity:0.12;
+  z-index:0;
+}
+
+/* ======================================================
+   REVEAL
+====================================================== */
+
+.reveal{
+  opacity:0;
+  transform:translateY(80px);
+  transition:1s ease;
+}
+
+.reveal.active{
+  opacity:1;
+  transform:translateY(0);
+}
+
+/* ======================================================
+   NAVBAR
+====================================================== */
+
+nav{
+  position:fixed;
+  top:0;
+  left:0;
+  width:100%;
+  z-index:9999;
+
+  backdrop-filter:blur(20px);
+
+  background:rgba(8,8,8,0.5);
+
+  border-bottom:1px solid rgba(255,255,255,0.06);
+
+  transition:0.4s;
+}
+
+nav.scrolled{
+  background:rgba(0,0,0,0.85);
+}
+
+.nav-inner{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:22px 8%;
+}
+
+.logo{
+  font-size:1.3rem;
+  font-weight:900;
+  letter-spacing:2px;
+}
+
+.logo span{
+  color:var(--primary);
+}
+
+.nav-links{
+  display:flex;
+  gap:35px;
+}
+
+.nav-links a{
+  color:#d8d8d8;
+  font-size:0.95rem;
+  position:relative;
+  transition:0.3s;
+}
+
+.nav-links a::after{
+  content:'';
+  position:absolute;
+  left:0;
+  bottom:-8px;
+  width:0%;
+  height:2px;
+  background:linear-gradient(90deg,var(--primary),var(--primary2));
+  transition:0.4s;
+}
+
+.nav-links a:hover::after{
+  width:100%;
+}
+
+.nav-links a:hover{
+  color:white;
+}
+
+.nav-btn{
+  padding:14px 22px;
+  border-radius:14px;
+
+  background:linear-gradient(135deg,var(--primary),var(--primary2));
+
+  font-weight:700;
+
+  box-shadow:
+  0 10px 30px rgba(147,51,234,0.4);
+
+  transition:0.4s;
+}
+
+.nav-btn:hover{
+  transform:translateY(-3px) scale(1.02);
+}
+
+/* ======================================================
+   HERO
+====================================================== */
+
+.hero{
+  min-height:100vh;
+  display:flex;
+  align-items:center;
+  overflow:hidden;
+}
+
+.hero::before{
+  content:'';
+  position:absolute;
+  inset:0;
+
+  background:
+  linear-gradient(rgba(0,0,0,0.72),rgba(0,0,0,0.85)),
+  url('https://images.unsplash.com/photo-1521590832167-7bcbfaa6381f?q=80&w=1974&auto=format&fit=crop')
+  center/cover;
+
+  animation:bgZoom 18s ease infinite alternate;
+}
+
+@keyframes bgZoom{
+  from{
+    transform:scale(1);
+  }
+
+  to{
+    transform:scale(1.08);
+  }
+}
+
+.hero-content{
+  position:relative;
+  z-index:2;
+  max-width:950px;
+}
+
+.hero-badge{
+  display:inline-flex;
+  align-items:center;
+  gap:12px;
+
+  padding:14px 22px;
+
+  border-radius:999px;
+
+  background:rgba(255,255,255,0.05);
+
+  border:1px solid rgba(255,255,255,0.08);
+
+  color:#e5d7ff;
+
+  margin-bottom:35px;
+}
+
+.hero h1{
+  font-size:6rem;
+  line-height:0.95;
+  font-weight:900;
+  letter-spacing:-4px;
+}
+
+.hero p{
+  margin-top:35px;
+
+  color:#d2d2d2;
+
+  font-size:1.2rem;
+
+  line-height:2;
+
+  max-width:760px;
+}
+
+.hero-buttons{
+  margin-top:45px;
+
+  display:flex;
+  flex-wrap:wrap;
+
+  gap:20px;
+}
+
+/* ======================================================
+   BUTTONS
+====================================================== */
+
+.btn{
+  padding:18px 30px;
+
+  border-radius:18px;
+
+  font-weight:700;
+
+  transition:0.4s;
+
+  display:inline-flex;
+
+  align-items:center;
+
+  justify-content:center;
+
+  gap:12px;
+
+  position:relative;
+
+  overflow:hidden;
+}
+
+.btn::before{
+  content:'';
+  position:absolute;
+  inset:0;
+  background:linear-gradient(
+  90deg,
+  transparent,
+  rgba(255,255,255,0.2),
+  transparent
+  );
+
+  transform:translateX(-100%);
+}
+
+.btn:hover::before{
+  transform:translateX(100%);
+  transition:1s;
+}
+
+.btn-primary{
+
+  background:
+  linear-gradient(
+  135deg,
+  var(--primary),
+  var(--primary2)
+  );
+
+  color:white;
+
+  box-shadow:
+  0 15px 40px rgba(147,51,234,0.35);
+
+}
+
+.btn-primary:hover{
+  transform:translateY(-5px);
+}
+
+.btn-secondary{
+
+  background:rgba(255,255,255,0.04);
+
+  border:1px solid rgba(255,255,255,0.08);
+
+  color:white;
+
+  backdrop-filter:blur(10px);
+}
+
+.btn-secondary:hover{
+  background:rgba(255,255,255,0.08);
+}
+
+/* ======================================================
+   HERO STATS
+====================================================== */
+
+.hero-stats{
+  margin-top:70px;
+
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+
+  gap:20px;
+}
+
+.stat{
+
+  padding:30px;
+
+  border-radius:24px;
+
+  background:rgba(255,255,255,0.03);
+
+  border:1px solid rgba(255,255,255,0.06);
+
+  backdrop-filter:blur(20px);
+
+  transition:0.4s;
+}
+
+.stat:hover{
+  transform:translateY(-8px);
+  border-color:rgba(192,132,252,0.35);
+
+  box-shadow:
+  0 20px 50px rgba(147,51,234,0.15);
+}
+
+.stat h3{
+  font-size:2.4rem;
+  margin-bottom:12px;
+}
+
+.stat p{
+  color:#c8c8c8;
+  line-height:1.6;
+}
+
+/* ======================================================
+   TITLES
+====================================================== */
+
+.section-tag{
+
+  color:#c084fc;
+
+  text-transform:uppercase;
+
+  letter-spacing:3px;
+
+  font-size:0.85rem;
+
+  margin-bottom:24px;
+
+  font-weight:700;
+}
+
+.title{
+
+  font-size:4rem;
+
+  line-height:1.05;
+
+  margin-bottom:30px;
+
+  letter-spacing:-2px;
+}
+
+.text{
+
+  color:var(--muted);
+
+  line-height:2;
+
+  max-width:900px;
+
+  font-size:1.05rem;
+}
+
+/* ======================================================
+   SERVICES
+====================================================== */
+
+.services-grid{
+
+  margin-top:70px;
+
+  display:grid;
+
+  grid-template-columns:repeat(auto-fit,minmax(320px,1fr));
+
+  gap:28px;
+}
+
+.service-card{
+
+  position:relative;
+
+  background:linear-gradient(
+  180deg,
+  rgba(255,255,255,0.03),
+  rgba(255,255,255,0.01)
+  );
+
+  border:1px solid rgba(255,255,255,0.06);
+
+  border-radius:30px;
+
+  padding:40px;
+
+  overflow:hidden;
+
+  transition:0.45s;
+}
+
+.service-card::before{
+
+  content:'';
+
+  position:absolute;
+
+  inset:0;
+
+  background:
+  radial-gradient(circle at top right,
+  rgba(192,132,252,0.25),
+  transparent 45%);
+
+  opacity:0;
+
+  transition:0.5s;
+}
+
+.service-card:hover::before{
+  opacity:1;
+}
+
+.service-card:hover{
+
+  transform:
+  translateY(-10px);
+
+  border-color:
+  rgba(192,132,252,0.4);
+
+  box-shadow:
+  0 25px 60px rgba(147,51,234,0.2);
+}
+
+.service-icon{
+
+  width:78px;
+  height:78px;
+
+  border-radius:24px;
+
+  display:flex;
+  align-items:center;
+  justify-content:center;
+
+  background:
+  rgba(192,132,252,0.12);
+
+  font-size:2rem;
+
+  margin-bottom:30px;
+}
+
+.service-card h3{
+  font-size:1.5rem;
+  margin-bottom:18px;
+}
+
+.service-card p{
+  color:var(--muted);
+  line-height:1.9;
+}
+
+/* ======================================================
+   SPLIT
+====================================================== */
+
+.split{
+
+  display:grid;
+
+  grid-template-columns:1fr 1fr;
+
+  gap:70px;
+
+  align-items:center;
+}
+
+.split-image{
+  position:relative;
+}
+
+.split-image img{
+
+  border-radius:34px;
+
+  height:780px;
+
+  object-fit:cover;
+}
+
+.floating-card{
+
+  position:absolute;
+
+  bottom:40px;
+
+  right:-30px;
+
+  width:320px;
+
+  padding:35px;
+
+  border-radius:28px;
+
+  background:rgba(10,10,10,0.85);
+
+  border:1px solid rgba(255,255,255,0.08);
+
+  backdrop-filter:blur(20px);
+}
+
+.floating-card h3{
+  font-size:3rem;
+  margin-bottom:10px;
+}
+
+/* ======================================================
+   BEFORE AFTER
+====================================================== */
+
+.before-after{
+
+  margin-top:70px;
+
+  display:grid;
+
+  grid-template-columns:1fr 1fr;
+
+  gap:30px;
+}
+
+.before-box{
+
+  position:relative;
+
+  overflow:hidden;
+
+  border-radius:30px;
+}
+
+.before-box img{
+
+  height:600px;
+
+  object-fit:cover;
+
+  transition:0.6s;
+}
+
+.before-box:hover img{
+  transform:scale(1.08);
+}
+
+.before-label{
+
+  position:absolute;
+
+  top:20px;
+  left:20px;
+
+  padding:10px 18px;
+
+  border-radius:999px;
+
+  background:black;
+
+  border:1px solid rgba(255,255,255,0.1);
+
+  font-size:0.85rem;
+}
+
+/* ======================================================
+   PRICING
+====================================================== */
+
+.pricing-grid{
+
+  display:grid;
+
+  grid-template-columns:repeat(auto-fit,minmax(320px,1fr));
+
+  gap:30px;
+
+  margin-top:70px;
+}
+
+.price-card{
+
+  background:linear-gradient(
+  180deg,
+  rgba(255,255,255,0.04),
+  rgba(255,255,255,0.01)
+  );
+
+  border:1px solid rgba(255,255,255,0.06);
+
+  border-radius:32px;
+
+  padding:45px;
+
+  transition:0.5s;
+}
+
+.price-card.featured{
+
+  border:
+  1px solid rgba(192,132,252,0.45);
+
+  transform:scale(1.04);
+
+  box-shadow:
+  0 30px 80px rgba(147,51,234,0.18);
+}
+
+.price-card:hover{
+  transform:translateY(-10px);
+}
+
+.price{
+  font-size:4rem;
+  font-weight:900;
+  margin:25px 0;
+}
+
+.price-features{
+
+  display:flex;
+  flex-direction:column;
+  gap:16px;
+
+  margin:30px 0;
+}
+
+.price-features div{
+  color:#d4d4d4;
+}
+
+/* ======================================================
+   MASONRY
+====================================================== */
+
+.masonry{
+  columns:4 260px;
+  column-gap:18px;
+  margin-top:70px;
+}
+
+.masonry img{
+
+  width:100%;
+
+  margin-bottom:18px;
+
+  border-radius:24px;
+
+  break-inside:avoid;
+
+  transition:0.5s;
+}
+
+.masonry img:hover{
+  transform:scale(1.03);
+}
+
+/* ======================================================
+   TEAM
+====================================================== */
+
+.team-grid{
+
+  margin-top:70px;
+
+  display:grid;
+
+  grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+
+  gap:28px;
+}
+
+.member{
+
+  position:relative;
+
+  overflow:hidden;
+
+  border-radius:30px;
+
+  background:#111;
+
+  border:1px solid rgba(255,255,255,0.06);
+}
+
+.member img{
+  height:420px;
+  object-fit:cover;
+}
+
+.member-content{
+
+  padding:30px;
+}
+
+.member-content p{
+  color:var(--muted);
+  margin-top:10px;
+}
+
+/* ======================================================
+   TESTIMONIALS SLIDER
+====================================================== */
+
+.slider{
+  margin-top:70px;
+  overflow:hidden;
+  position:relative;
+}
+
+.slides{
+  display:flex;
+  transition:0.6s ease;
+}
+
+.review{
+
+  min-width:100%;
+
+  background:
+  linear-gradient(
+  180deg,
+  rgba(255,255,255,0.04),
+  rgba(255,255,255,0.02)
+  );
+
+  border:1px solid rgba(255,255,255,0.06);
+
+  border-radius:32px;
+
+  padding:60px;
+}
+
+.review p{
+  font-size:1.2rem;
+  line-height:2;
+  color:#dadada;
+}
+
+.review-user{
+  margin-top:30px;
+}
+
+.review-user strong{
+  font-size:1.1rem;
+}
+
+/* ======================================================
+   FAQ
+====================================================== */
+
+.faq{
+  margin-top:70px;
+}
+
+.faq-item{
+
+  margin-bottom:20px;
+
+  border-radius:22px;
+
+  overflow:hidden;
+
+  border:1px solid rgba(255,255,255,0.06);
+
+  background:#0f0f12;
+}
+
+.faq-question{
+
+  padding:28px;
+
+  cursor:pointer;
+
+  display:flex;
+
+  align-items:center;
+
+  justify-content:space-between;
+
+  font-weight:700;
+}
+
+.faq-answer{
+
+  max-height:0;
+
+  overflow:hidden;
+
+  transition:0.5s ease;
+
+  color:var(--muted);
+
+  line-height:1.9;
+
+  padding:0 28px;
+}
+
+.faq-item.active .faq-answer{
+  max-height:300px;
+  padding:0 28px 28px;
+}
+
+/* ======================================================
+   INSTAGRAM
+====================================================== */
+
+.instagram-grid{
+
+  margin-top:60px;
+
+  display:grid;
+
+  grid-template-columns:repeat(6,1fr);
+
+  gap:14px;
+}
+
+.instagram-grid img{
+
+  aspect-ratio:1/1;
+
+  object-fit:cover;
+
+  border-radius:18px;
+
+  transition:0.4s;
+}
+
+.instagram-grid img:hover{
+  transform:scale(1.05);
+}
+
+/* ======================================================
+   CONTACT
+====================================================== */
+
+.contact-grid{
+
+  margin-top:70px;
+
+  display:grid;
+
+  grid-template-columns:1fr 1fr;
+
+  gap:40px;
+}
+
+.contact-card{
+
+  background:
+  linear-gradient(
+  180deg,
+  rgba(255,255,255,0.04),
+  rgba(255,255,255,0.01)
+  );
+
+  border:1px solid rgba(255,255,255,0.06);
+
+  border-radius:32px;
+
+  padding:45px;
+}
+
+.form-group{
+  margin-bottom:20px;
+}
+
+input,
+textarea{
+
+  width:100%;
+
+  background:#0a0a0d;
+
+  border:1px solid rgba(255,255,255,0.08);
+
+  padding:20px;
+
+  border-radius:18px;
+
+  color:white;
+
+  font-family:inherit;
+
+  transition:0.4s;
+}
+
+input:focus,
+textarea:focus{
+
+  outline:none;
+
+  border-color:rgba(192,132,252,0.5);
+
+  box-shadow:
+  0 0 0 4px rgba(192,132,252,0.08);
+}
+
+textarea{
+  min-height:170px;
+  resize:none;
+}
+
+.contact-info{
+
+  display:flex;
+  flex-direction:column;
+  gap:18px;
+
+  margin-top:30px;
+}
+
+.info{
+
+  padding:24px;
+
+  border-radius:20px;
+
+  background:#0d0d10;
+
+  border:1px solid rgba(255,255,255,0.05);
+}
+
+/* ======================================================
+   CTA
+====================================================== */
+
+.cta{
+
+  text-align:center;
+
+  background:
+  linear-gradient(rgba(0,0,0,0.75),rgba(0,0,0,0.75)),
+  url('https://images.unsplash.com/photo-1524504388940-b1c1722653e1?q=80&w=1974&auto=format&fit=crop')
+  center/cover fixed;
+}
+
+.cta h2{
+  font-size:4.5rem;
+  line-height:1;
+}
+
+.cta p{
+
+  margin:30px auto;
+
+  max-width:850px;
+
+  color:#d5d5d5;
+
+  line-height:2;
+}
+
+/* ======================================================
+   FLOATING WHATSAPP
+====================================================== */
+
+.whatsapp-float{
+
+  position:fixed;
+
+  right:25px;
+
+  bottom:25px;
+
+  width:72px;
+  height:72px;
+
+  border-radius:50%;
+
+  background:#25D366;
+
+  display:flex;
+  align-items:center;
+  justify-content:center;
+
+  font-size:2rem;
+
+  z-index:9999;
+
+  box-shadow:
+  0 15px 40px rgba(37,211,102,0.45);
+
+  animation:pulse 2s infinite;
+}
+
+@keyframes pulse{
+
+  0%{
+    box-shadow:0 0 0 0 rgba(37,211,102,0.5);
+  }
+
+  70%{
+    box-shadow:0 0 0 20px rgba(37,211,102,0);
+  }
+
+  100%{
+    box-shadow:0 0 0 0 rgba(37,211,102,0);
+  }
+}
+
+/* ======================================================
+   FOOTER
+====================================================== */
+
+footer{
+
+  padding:90px 8%;
+
+  border-top:1px solid rgba(255,255,255,0.06);
+}
+
+.footer-grid{
+
+  display:grid;
+
+  grid-template-columns:2fr 1fr 1fr 1fr;
+
+  gap:40px;
+}
+
+.footer-title{
+  margin-bottom:24px;
+  font-weight:700;
+}
+
+.footer-links{
+  display:flex;
+  flex-direction:column;
+  gap:14px;
+}
+
+.footer-links a{
+  color:#9ea4b0;
+}
+
+.footer-links a:hover{
+  color:white;
+}
+
+.copyright{
+
+  margin-top:70px;
+
+  padding-top:35px;
+
+  border-top:1px solid rgba(255,255,255,0.05);
+
+  text-align:center;
+
+  color:#727887;
+}
+
+/* ======================================================
+   RESPONSIVE
+====================================================== */
+
+@media(max-width:1200px){
+
+  .split,
+  .contact-grid,
+  .footer-grid,
+  .before-after{
+    grid-template-columns:1fr;
+  }
+
+  .hero h1{
+    font-size:4.5rem;
+  }
+
+  .hero-stats{
+    grid-template-columns:repeat(2,1fr);
+  }
+
+}
+
+@media(max-width:850px){
+
+  .nav-links{
+    display:none;
+  }
+
+  .hero h1{
+    font-size:3.3rem;
+  }
+
+  .title{
+    font-size:2.7rem;
+  }
+
+  .hero-stats{
+    grid-template-columns:1fr;
+  }
+
+  .instagram-grid{
+    grid-template-columns:repeat(2,1fr);
+  }
+
+  section{
+    padding:100px 6%;
+  }
+
+  .cta h2{
+    font-size:3rem;
+  }
+
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- ======================================================
+     LOADER
+====================================================== -->
+
+<div class="loader">
+  <div class="loader-circle"></div>
+</div>
+
+<!-- ======================================================
+     NAVBAR
+====================================================== -->
+
+<nav id="navbar">
+
+  <div class="nav-inner">
+
+    <div class="logo">
+      VELVET<span>STUDIO</span>
+    </div>
+
+    <div class="nav-links">
+
+      <a href="#services">Servizi</a>
+      <a href="#experience">Experience</a>
+      <a href="#pricing">Prezzi</a>
+      <a href="#gallery">Gallery</a>
+      <a href="#reviews">Reviews</a>
+      <a href="#contact">Contatti</a>
+
+    </div>
+
+    <a href="https://wa.me/393330000000"
+    class="nav-btn"
+    target="_blank">
+      WhatsApp
+    </a>
+
+  </div>
+
+</nav>
+
+<!-- ======================================================
+     HERO
+====================================================== -->
+
+<section class="hero">
+
+  <div class="blur-circle"></div>
+
+  <div class="container hero-content reveal">
+
+    <div class="hero-badge">
+      ★ Luxury Beauty Experience
+    </div>
+
+    <h1>
+
+      Trasforma il tuo
+      <span class="gradient-text">
+        beauty brand
+      </span>
+
+      in un’esperienza
+      memorabile.
+
+    </h1>
+
+    <p>
+
+      Landing ultra premium per barber shop,
+      tattoo studio, nails salon, lashmaker,
+      beauty center ed estetiste moderne.
+
+      Design cinematico, atmosfera luxury,
+      conversione alta e presenza online
+      d’impatto.
+
+    </p>
+
+    <div class="hero-buttons">
+
+      <a href="#contact"
+      class="btn btn-primary">
+        Prenota Ora
+      </a>
+
+      <a href="#gallery"
+      class="btn btn-secondary">
+        Guarda la Gallery
+      </a>
+
+    </div>
+
+    <div class="hero-stats">
+
+      <div class="stat">
+        <h3>+4K</h3>
+        <p>Clienti soddisfatti</p>
+      </div>
+
+      <div class="stat">
+        <h3>4.9★</h3>
+        <p>Media recensioni</p>
+      </div>
+
+      <div class="stat">
+        <h3>12+</h3>
+        <p>Anni di esperienza</p>
+      </div>
+
+      <div class="stat">
+        <h3>Luxury</h3>
+        <p>Experience premium</p>
+      </div>
+
+    </div>
+
+  </div>
+
+</section>
+
+<!-- ======================================================
+     SERVICES
+====================================================== -->
+
+<section id="services">
+
+  <div class="container">
+
+    <div class="section-tag reveal">
+      SERVICES
+    </div>
+
+    <h2 class="title reveal">
+      Pensato per il mondo
+      beauty & luxury.
+    </h2>
+
+    <p class="text reveal">
+      Ogni sezione è progettata per valorizzare
+      il tuo brand e aumentare la percezione
+      premium del tuo studio.
+    </p>
+
+    <div class="services-grid">
+
+      <div class="service-card reveal">
+        <div class="service-icon">✂</div>
+        <h3>Barber Luxury</h3>
+        <p>
+          Fade premium, beard styling,
+          grooming experience e atmosfera
+          luxury moderna.
+        </p>
+      </div>
+
+      <div class="service-card reveal">
+        <div class="service-icon">🖤</div>
+        <h3>Tattoo Studio</h3>
+        <p>
+          Esperienza artistica professionale
+          con ambienti cinematografici
+          ed elevata percezione premium.
+        </p>
+      </div>
+
+      <div class="service-card reveal">
+        <div class="service-icon">💅</div>
+        <h3>Nails Studio</h3>
+        <p>
+          Nails design moderni, eleganza,
+          visual Instagram-ready e branding luxury.
+        </p>
+      </div>
+
+      <div class="service-card reveal">
+        <div class="service-icon">✨</div>
+        <h3>Lash & Beauty</h3>
+        <p>
+          Extension, skincare e trattamenti
+          personalizzati in ambiente premium.
+        </p>
+      </div>
+
+      <div class="service-card reveal">
+        <div class="service-icon">📸</div>
+        <h3>Instagram Ready</h3>
+        <p>
+          Ogni dettaglio ottimizzato
+          per foto, reels e contenuti social.
+        </p>
+      </div>
+
+      <div class="service-card reveal">
+        <div class="service-icon">🚀</div>
+        <h3>Alta Conversione</h3>
+        <p>
+          CTA strategiche, UX moderna
+          e struttura ottimizzata
+          per prenotazioni.
+        </p>
+      </div>
+
+    </div>
+
+  </div>
+
+</section>
+
+<!-- ======================================================
+     EXPERIENCE
+====================================================== -->
+
+<section id="experience">
+
+  <div class="container split">
+
+    <div class="reveal">
+
+      <div class="section-tag">
+        EXPERIENCE
+      </div>
+
+      <h2 class="title">
+        Ogni dettaglio comunica lusso.
+      </h2>
+
+      <p class="text">
+
+        Atmosfera cinematografica,
+        design minimal premium,
+        luci studiate e customer experience
+        memorabile.
+
+      </p>
+
+      <div class="hero-buttons">
+
+        <a href="#contact"
+        class="btn btn-primary">
+          Prenota Consulenza
+        </a>
+
+        <a href="https://instagram.com"
+        class="btn btn-secondary"
+        target="_blank">
+          Instagram
+        </a>
+
+      </div>
+
+    </div>
+
+    <div class="split-image reveal">
+
+      <img
+      loading="lazy"
+      src="https://images.unsplash.com/photo-1487412720507-e7ab37603c6f?q=80&w=1974&auto=format&fit=crop">
+
+      <div class="floating-card">
+
+        <h3>98%</h3>
+
+        <p class="text">
+          Clienti che ritornano
+          dopo il primo appuntamento.
+        </p>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</section>
+
+<!-- ======================================================
+     BEFORE AFTER
+====================================================== -->
+
+<section>
+
+  <div class="container">
+
+    <div class="section-tag reveal">
+      BEFORE / AFTER
+    </div>
+
+    <h2 class="title reveal">
+      Trasformazioni che lasciano il segno.
+    </h2>
+
+    <div class="before-after">
+
+      <div class="before-box reveal">
+
+        <span class="before-label">
+          BEFORE
+        </span>
+
+        <img
+        loading="lazy"
+        src="https://images.unsplash.com/photo-1517832606299-7ae9b720a186?q=80&w=1974&auto=format&fit=crop">
+
+      </div>
+
+      <div class="before-box reveal">
+
+        <span class="before-label">
+          AFTER
+        </span>
+
+        <img
+        loading="lazy"
+        src="https://images.unsplash.com/photo-1524504388940-b1c1722653e1?q=80&w=1974&auto=format&fit=crop">
+
+      </div>
+
+    </div>
+
+  </div>
+
+</section>
+
+<!-- ======================================================
+     PRICING
+====================================================== -->
+
+<section id="pricing">
+
+  <div class="container">
+
+    <div class="section-tag reveal">
+      PRICING
+    </div>
+
+    <h2 class="title reveal">
+      Listino prezzi premium.
+    </h2>
+
+    <div class="pricing-grid">
+
+      <div class="price-card reveal">
+
+        <h3>Basic Beauty</h3>
+
+        <div class="price">
+          €49
+        </div>
+
+        <div class="price-features">
+
+          <div>✓ Consulenza personalizzata</div>
+          <div>✓ Trattamento premium</div>
+          <div>✓ Experience luxury</div>
+          <div>✓ Supporto WhatsApp</div>
+
+        </div>
+
+        <a href="#contact"
+        class="btn btn-secondary">
+          Prenota
+        </a>
+
+      </div>
+
+      <div class="price-card featured reveal">
+
+        <h3>Luxury Experience</h3>
+
+        <div class="price">
+          €129
+        </div>
+
+        <div class="price-features">
+
+          <div>✓ Full treatment</div>
+          <div>✓ Area VIP</div>
+          <div>✓ Kit premium</div>
+          <div>✓ Priority booking</div>
+
+        </div>
+
+        <a href="#contact"
+        class="btn btn-primary">
+          Più Richiesto
+        </a>
+
+      </div>
+
+      <div class="price-card reveal">
+
+        <h3>Elite Package</h3>
+
+        <div class="price">
+          €249
+        </div>
+
+        <div class="price-features">
+
+          <div>✓ Luxury full experience</div>
+          <div>✓ Sessione privata</div>
+          <div>✓ Beauty consultation</div>
+          <div>✓ Supporto dedicato</div>
+
+        </div>
+
+        <a href="#contact"
+        class="btn btn-secondary">
+          Scopri
+        </a>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</section>
+
+<!-- ======================================================
+     GALLERY
+====================================================== -->
+
+<section id="gallery">
+
+  <div class="container">
+
+    <div class="section-tag reveal">
+      GALLERY
+    </div>
+
+    <h2 class="title reveal">
+      Visual impact premium.
+    </h2>
+
+    <div class="masonry">
+
+      <img loading="lazy"
+      src="https://images.unsplash.com/photo-1503951458645-643d53bfd90f?q=80&w=1974&auto=format&fit=crop">
+
+      <img loading="lazy"
+      src="https://images.unsplash.com/photo-1524504388940-b1c1722653e1?q=80&w=1974&auto=format&fit=crop">
+
+      <img loading="lazy"
+      src="https://images.unsplash.com/photo-1517832606299-7ae9b720a186?q=80&w=1974&auto=format&fit=crop">
+
+      <img loading="lazy"
+      src="https://images.unsplash.com/photo-1487412720507-e7ab37603c6f?q=80&w=1974&auto=format&fit=crop">
+
+      <img loading="lazy"
+      src="https://images.unsplash.com/photo-1521590832167-7bcbfaa6381f?q=80&w=1974&auto=format&fit=crop">
+
+      <img loading="lazy"
+      src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?q=80&w=1974&auto=format&fit=crop">
+
+    </div>
+
+  </div>
+
+</section>
+
+<!-- ======================================================
+     TEAM
+====================================================== -->
+
+<section>
+
+  <div class="container">
+
+    <div class="section-tag reveal">
+      TEAM
+    </div>
+
+    <h2 class="title reveal">
+      Professionisti del beauty luxury.
+    </h2>
+
+    <div class="team-grid">
+
+      <div class="member reveal">
+
+        <img
+        loading="lazy"
+        src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?q=80&w=1974&auto=format&fit=crop">
+
+        <div class="member-content">
+
+          <h3>Marco Luxury</h3>
+          <p>Master Barber</p>
+
+        </div>
+
+      </div>
+
+      <div class="member reveal">
+
+        <img
+        loading="lazy"
+        src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?q=80&w=1974&auto=format&fit=crop">
+
+        <div class="member-content">
+
+          <h3>Sophia Velvet</h3>
+          <p>Lash Artist</p>
+
+        </div>
+
+      </div>
+
+      <div class="member reveal">
+
+        <img
+        loading="lazy"
+        src="https://images.unsplash.com/photo-1488426862026-3ee34a7d66df?q=80&w=1974&auto=format&fit=crop">
+
+        <div class="member-content">
+
+          <h3>Jessica Noir</h3>
+          <p>Beauty Specialist</p>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</section>
+
+<!-- ======================================================
+     REVIEWS
+====================================================== -->
+
+<section id="reviews">
+
+  <div class="container">
+
+    <div class="section-tag reveal">
+      REVIEWS
+    </div>
+
+    <h2 class="title reveal">
+      Cosa dicono i clienti.
+    </h2>
+
+    <div class="slider reveal">
+
+      <div class="slides">
+
+        <div class="review">
+
+          <p>
+            “Esperienza incredibile.
+            Atmosfera luxury, servizio impeccabile
+            e risultato oltre le aspettative.”
+          </p>
+
+          <div class="review-user">
+            <strong>Marco R.</strong>
+            <p>Cliente Barber</p>
+          </div>
+
+        </div>
+
+        <div class="review">
+
+          <p>
+            “Finalmente uno studio premium
+            veramente moderno e professionale.
+            Cura totale dei dettagli.”
+          </p>
+
+          <div class="review-user">
+            <strong>Sara M.</strong>
+            <p>Beauty Client</p>
+          </div>
+
+        </div>
+
+        <div class="review">
+
+          <p>
+            “Visual, ambiente e qualità altissimi.
+            Sembra un luxury studio internazionale.”
+          </p>
+
+          <div class="review-user">
+            <strong>Jessica L.</strong>
+            <p>Tattoo Client</p>
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</section>
+
+<!-- ======================================================
+     FAQ
+====================================================== -->
+
+<section>
+
+  <div class="container">
+
+    <div class="section-tag reveal">
+      FAQ
+    </div>
+
+    <h2 class="title reveal">
+      Domande frequenti.
+    </h2>
+
+    <div class="faq">
+
+      <div class="faq-item reveal">
+
+        <div class="faq-question">
+          Come posso prenotare?
+        </div>
+
+        <div class="faq-answer">
+          Puoi prenotare tramite WhatsApp,
+          Instagram oppure dal modulo contatti.
+        </div>
+
+      </div>
+
+      <div class="faq-item reveal">
+
+        <div class="faq-question">
+          Quanto dura un trattamento?
+        </div>
+
+        <div class="faq-answer">
+          Dipende dal servizio scelto.
+          Generalmente tra 45 e 120 minuti.
+        </div>
+
+      </div>
+
+      <div class="faq-item reveal">
+
+        <div class="faq-question">
+          È necessario un appuntamento?
+        </div>
+
+        <div class="faq-answer">
+          Sì, consigliamo sempre
+          la prenotazione anticipata.
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</section>
+
+<!-- ======================================================
+     INSTAGRAM
+====================================================== -->
+
+<section>
+
+  <div class="container">
+
+    <div class="section-tag reveal">
+      INSTAGRAM
+    </div>
+
+    <h2 class="title reveal">
+      Social presence premium.
+    </h2>
+
+    <div class="instagram-grid">
+
+      <img loading="lazy"
+      src="https://images.unsplash.com/photo-1524504388940-b1c1722653e1?q=80&w=1974&auto=format&fit=crop">
+
+      <img loading="lazy"
+      src="https://images.unsplash.com/photo-1487412720507-e7ab37603c6f?q=80&w=1974&auto=format&fit=crop">
+
+      <img loading="lazy"
+      src="https://images.unsplash.com/photo-1517832606299-7ae9b720a186?q=80&w=1974&auto=format&fit=crop">
+
+      <img loading="lazy"
+      src="https://images.unsplash.com/photo-1503951458645-643d53bfd90f?q=80&w=1974&auto=format&fit=crop">
+
+      <img loading="lazy"
+      src="https://images.unsplash.com/photo-1521590832167-7bcbfaa6381f?q=80&w=1974&auto=format&fit=crop">
+
+      <img loading="lazy"
+      src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?q=80&w=1974&auto=format&fit=crop">
+
+    </div>
+
+  </div>
+
+</section>
+
+<!-- ======================================================
+     CTA
+====================================================== -->
+
+<section class="cta">
+
+  <div class="container reveal">
+
+    <h2>
+
+      Porta il tuo studio
+      ad un livello superiore.
+
+    </h2>
+
+    <p>
+
+      Un sito premium aumenta
+      la percezione del valore,
+      migliora il branding
+      e genera più prenotazioni.
+
+    </p>
+
+    <div class="hero-buttons"
+    style="justify-content:center;">
+
+      <a href="#contact"
+      class="btn btn-primary">
+        Richiedi Informazioni
+      </a>
+
+      <a href="https://wa.me/393330000000"
+      target="_blank"
+      class="btn btn-secondary">
+        WhatsApp
+      </a>
+
+    </div>
+
+  </div>
+
+</section>
+
+<!-- ======================================================
+     CONTACT
+====================================================== -->
+
+<section id="contact">
+
+  <div class="container">
+
+    <div class="section-tag reveal">
+      CONTACT
+    </div>
+
+    <h2 class="title reveal">
+      Prenota la tua esperienza.
+    </h2>
+
+    <div class="contact-grid">
+
+      <!-- FORM GITHUB PAGES -->
+
+      <div class="contact-card reveal">
+
+        <form
+        action="https://formsubmit.co/your@email.com"
+        method="POST">
+
+          <!-- DISABLE CAPTCHA -->
+          <input type="hidden"
+          name="_captcha"
+          value="false">
+
+          <div class="form-group">
+            <input
+            type="text"
+            name="name"
+            placeholder="Nome completo"
+            required>
+          </div>
+
+          <div class="form-group">
+            <input
+            type="email"
+            name="email"
+            placeholder="Email"
+            required>
+          </div>
+
+          <div class="form-group">
+            <input
+            type="tel"
+            name="phone"
+            placeholder="Telefono">
+          </div>
+
+          <div class="form-group">
+
+            <textarea
+            name="message"
+            placeholder="Scrivi il tuo messaggio..."
+            required></textarea>
+
+          </div>
+
+          <button
+          type="submit"
+          class="btn btn-primary">
+            Invia Richiesta
+          </button>
+
+        </form>
+
+      </div>
+
+      <div class="contact-card reveal">
+
+        <h3>
+          Informazioni Studio
+        </h3>
+
+        <div class="contact-info">
+
+          <div class="info">
+            📍 Via Luxury 24 — Milano
+          </div>
+
+          <div class="info">
+            📞 +39 333 000 0000
+          </div>
+
+          <div class="info">
+            ✉ info@velvetstudio.it
+          </div>
+
+          <div class="info">
+            ⏰ Lun - Sab / 09:00 - 20:00
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</section>
+
+<!-- ======================================================
+     FOOTER
+====================================================== -->
+
+<footer>
+
+  <div class="footer-grid">
+
+    <div>
+
+      <div class="logo"
+      style="margin-bottom:25px;">
+        VELVET<span>STUDIO</span>
+      </div>
+
+      <p class="text">
+        Luxury landing page ultra premium
+        dedicata a barber shop,
+        tattoo studio, nails salon,
+        lashmaker ed estetica moderna.
+      </p>
+
+    </div>
+
+    <div>
+
+      <div class="footer-title">
+        Navigazione
+      </div>
+
+      <div class="footer-links">
+
+        <a href="#">Home</a>
+        <a href="#services">Servizi</a>
+        <a href="#gallery">Gallery</a>
+        <a href="#contact">Contatti</a>
+
+      </div>
+
+    </div>
+
+    <div>
+
+      <div class="footer-title">
+        Social
+      </div>
+
+      <div class="footer-links">
+
+        <a href="#">Instagram</a>
+        <a href="#">TikTok</a>
+        <a href="#">Facebook</a>
+
+      </div>
+
+    </div>
+
+    <div>
+
+      <div class="footer-title">
+        Supporto
+      </div>
+
+      <div class="footer-links">
+
+        <a href="#">Privacy</a>
+        <a href="#">Cookie</a>
+        <a href="#">Termini</a>
+
+      </div>
+
+    </div>
+
+  </div>
+
+  <div class="copyright">
+
+    © 2026 Velvet Studio —
+    Luxury Beauty Experience
+
+  </div>
+
+</footer>
+
+<!-- ======================================================
+     FLOATING WHATSAPP
+====================================================== -->
+
+<a href="https://wa.me/393330000000"
+class="whatsapp-float"
+target="_blank">
+  💬
+</a>
+
+<!-- ======================================================
+     JAVASCRIPT
+====================================================== -->
+
+<script>
+
+/* ======================================================
+   LOADER
+====================================================== */
+
+window.addEventListener('load',()=>{
+
+  document.querySelector('.loader')
+  .classList.add('hide');
+
+});
+
+/* ======================================================
+   NAVBAR SCROLL
+====================================================== */
+
+const navbar = document.getElementById('navbar');
+
+window.addEventListener('scroll',()=>{
+
+  navbar.classList.toggle(
+    'scrolled',
+    window.scrollY > 40
+  );
+
+});
+
+/* ======================================================
+   REVEAL ON SCROLL
+====================================================== */
+
+const reveals =
+document.querySelectorAll('.reveal');
+
+window.addEventListener('scroll',reveal);
+
+function reveal(){
+
+  reveals.forEach(el=>{
+
+    const windowHeight =
+    window.innerHeight;
+
+    const elementTop =
+    el.getBoundingClientRect().top;
+
+    const visible = 120;
+
+    if(elementTop < windowHeight - visible){
+
+      el.classList.add('active');
+
+    }
+
+  });
+
+}
+
+reveal();
+
+/* ======================================================
+   TESTIMONIALS SLIDER
+====================================================== */
+
+const slides =
+document.querySelector('.slides');
+
+const reviewCount =
+document.querySelectorAll('.review').length;
+
+let index = 0;
+
+setInterval(()=>{
+
+  index++;
+
+  if(index >= reviewCount){
+    index = 0;
+  }
+
+  slides.style.transform =
+  `translateX(-${index * 100}%)`;
+
+},5000);
+
+/* ======================================================
+   FAQ
+====================================================== */
+
+const faqItems =
+document.querySelectorAll('.faq-item');
+
+faqItems.forEach(item=>{
+
+  item.addEventListener('click',()=>{
+
+    item.classList.toggle('active');
+
+  });
+
+});
+
+</script>
+
+</body>
+</html>
